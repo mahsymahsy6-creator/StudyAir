@@ -89,6 +89,8 @@ export function Banner({
         </Text>
       </View>
       <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={buttonText}
         onPress={onPress}
         hitSlop={touchTarget.min / 4}
         style={({ pressed }) => [

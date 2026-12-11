@@ -284,7 +284,8 @@ export function CreateScheduleSheet({
                       })();
                       return (
                         <View key={blk.id} style={styles.blockPreviewRow}>
-                          <View style={[styles.blockTimePill, { borderColor: subColor }]}>
+                          <View style={[styles.blockSubjectStripe, { backgroundColor: subColor }]} />
+                          <View style={styles.blockTimePill}>
                             <Text style={styles.blockTimeText}>
                               {blk.startTime}–{blk.endTime}
                             </Text>
@@ -476,12 +477,18 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingVertical: 6,
   },
+  blockSubjectStripe: {
+    width: 3,
+    height: 24,
+    borderRadius: 2,
+  },
   blockTimePill: {
     backgroundColor: colors.surfaceSubtle,
-    borderLeftWidth: 3,
+    borderWidth: 1,
+    borderColor: colors.border,
     paddingHorizontal: 8,
     paddingVertical: 4,
-    borderRadius: radius.sm,
+    borderRadius: 8,
   },
   blockTimeText: {
     fontSize: 11,

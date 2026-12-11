@@ -13,3 +13,11 @@ Project notes live in docs/ (an Obsidian vault). At the start of each task, read
 
 ## Builder Task Protocol
 Builder: read `docs/Executor-Rules.md` before any task. Task packets live in `docs/tasks/T-###-name.md`. Architecture reference is in `docs/Architecture.md`.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

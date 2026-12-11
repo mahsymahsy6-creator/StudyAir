@@ -92,3 +92,15 @@
   - Pre-populated `wizard.reviewItems` from `store.timetableEntries` so existing classes appear in "Susun Manual".
   - Added a "Jam Pelajaran" clock icon and `[🕒 X JP]` pill in `TimetableScreen.tsx` that opens `BellTimesEditor` in a modal directly on the Jadwal tab.
 - **Status**: Resolved ✅
+
+### Bug #28: Curved Crescent Artifact on `CreateScheduleSheet` Time Pills (`blockTimePill`)
+- **Symptom**: In "Buat Jadwal Belajar" preview (`CreateScheduleSheet.tsx`), each time pill (`15:00–15:30`) rendered a curved blue crescent border on its left edge instead of a clean subject accent indicator.
+- **Root Cause**: `styles.blockTimePill` applied `borderLeftWidth: 3` alongside `borderRadius: radius.sm` without uniform border widths, causing CSS/React Native border-radius rendering to curve the thick left border into a crescent.
+- **Fix**: Replaced `borderLeftWidth: 3` with a uniform `borderWidth: 1, borderColor: colors.border` pill (`borderRadius: 8`) paired with a separate `3dp` vertical `blockSubjectStripe` colored by the subject's theme color.
+- **Status**: Resolved ✅
+
+### Bug #29: Missing `accessibilityRole="button"` on `PrimaryButton` and `Banner` Action CTAs
+- **Symptom**: Primary action buttons (`Terapkan Jadwal`, `Buat jadwal`) rendered in `react-native-web` as generic `<div>` elements without `role="button"` or accessible labels, breaking screen readers and automated accessibility selectors.
+- **Root Cause**: `Pressable` wrappers in `mobile/src/components/common/PrimaryButton.tsx` and `mobile/src/components/common/Banner.tsx` omitted `accessibilityRole="button"` and `accessibilityLabel`.
+- **Fix**: Added `accessibilityRole="button"`, `accessibilityLabel`, and `accessibilityState` to `PrimaryButton.tsx` and `Banner.tsx`.
+- **Status**: Resolved ✅
