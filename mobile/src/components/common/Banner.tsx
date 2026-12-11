@@ -114,9 +114,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: tidySpacing.medium,
-    paddingVertical: tidySpacing.small,
-    borderWidth: 1.5,
-    borderRadius: radius.card,
+    paddingVertical: tidySpacing.small + 2,
+    borderWidth: 1,
+    borderRadius: 16,
     minHeight: touchTarget.min,
   },
   left: {

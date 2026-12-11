@@ -4,6 +4,22 @@ This document records architectural, functional, and product decisions made for 
 
 ---
 
+### 2026-12-11: Mobile App UI Renovation (Obsidian Slate & Electric Sky — Linear × Duolingo Polish)
+- **Decision**: Renovated the StudyAir mobile app UI (`mobile/` and `/app` web export) with a cleaner, more cohesive dark Obsidian Slate aesthetic:
+  1. **Theme & Core Primitives (`mobile/src/theme.ts`, `Card.tsx`, `PrimaryButton.tsx`, `ScreenHeader.tsx`, `Banner.tsx`)**:
+     - Calibrated the `navy` palette to Obsidian Slate (`#090D16` background, `#111827` surface, `#0D1320` subtle surface, `#1F2937` hairline borders, `#0A0F1A` bottom bevel).
+     - Added tactile 3D bottom bevels on `PrimaryButton` and `Card`, sharper `22sp` screen headers, and theme-token-compliant streak badges (eliminated hardcoded rgba).
+  2. **Bottom Tab Bar & Elevated Center `+` FAB (`mobile/App.tsx`)**:
+     - Refined tab bar height (`66dp`), active pill wrapper, and elevated `54dp` `+` FAB with `colors.background` cutout ring and `primaryBottom` bevel.
+  3. **Screen-by-Screen Polish (`HomeScreen.tsx`, `TodayTasksSection.tsx`, `TasksScreen.tsx`, `TimetableScreen.tsx`, `StatsScreen.tsx`)**:
+     - Upgraded segmented toggles (`Hari Ini | Besok`, `Harian | Mingguan`, `8M | 12M | 16M`), task checkboxes (`24dp`, `borderRadius: 8`), 1-tap `Fokus` pills, `Jadwal` quick-action pills (`8 JP`, `Kalender`), and `StatsScreen` KPI bento cards.
+  4. **Web Sync (`/app`)**:
+     - Re-exported Expo Web bundle (`AppEntry-57fc430ae3de268ece04cf8d44aa3dc3.js`) with `EXPO_PUBLIC_GEMINI_API_KEY=""` into `public/` while preserving the Desktop Companion Shell in `public/app.html`.
+- **Rationale**: Directly addresses the user request to renovate the mobile app (`mobile/` & `/app` on web) with a cleaner, premium Obsidian Slate look inspired by Linear and Duolingo.
+- **Attribution**: Builder (per user request).
+
+---
+
 ### 2026-11-19: Comprehensive Web Experience & Desktop Shell Redesign (Obsidian Slate Aesthetic)
 - **Decision**: Redesigned and elevated the entire StudyAir web platform (`studyair.vercel.app`):
   1. **Global Navigation & Layout (`Navbar.tsx`, `Footer.tsx`, `BottomNav.tsx`)**:

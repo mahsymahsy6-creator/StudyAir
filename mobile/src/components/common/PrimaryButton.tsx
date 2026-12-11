@@ -84,10 +84,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: tidySpacing.medium,
+    borderBottomWidth: 3,
   },
   pressed: {
-    transform: [{ scale: 0.98 }],
-    opacity: 0.9,
+    transform: [{ translateY: 1 }, { scale: 0.985 }],
+    borderBottomWidth: 1,
+    opacity: 0.95,
   },
   disabled: {
     opacity: 0.5,
